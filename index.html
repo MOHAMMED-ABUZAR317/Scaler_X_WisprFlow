@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BolBill — Speak, and the bill is done.</title>
+  <meta name="description" content="BolBill is a voice-first AI shop manager for Indian small businesses. The shopkeeper manages the shop. BolBill manages the work." />
+  <meta name="theme-color" content="#14243d" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BolBill" />
+  <meta property="og:title" content="BolBill — Bol do, bill ho gaya." />
+  <meta property="og:description" content="A voice-first AI shop manager for Indian small businesses. Speak a command, watch the plan run, approve what matters." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" id="topbar"></header>
+    <div class="shell">
+      <nav class="sidebar" id="sidebar" aria-label="Main navigation"></nav>
+      <main class="main" id="view">
+        <p class="muted small">Loading BolBill…</p>
+      </main>
+    </div>
+    <nav class="bottomnav" id="bottomnav" aria-label="Main navigation"></nav>
+    <div class="toast-stack" id="toasts" aria-live="polite"></div>
+    <div id="modalRoot"></div>
+  </div>
+
+  <noscript>
+    <p style="padding:1rem">BolBill needs JavaScript for voice and billing. Please enable JavaScript.</p>
+  </noscript>
+
+  <!-- data layer, tools, orchestrator, UI — classic scripts, no build step -->
+  <script src="./js/util.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/parser.js"></script>
+  <script src="./js/tools.js"></script>
+  <script src="./js/orchestrator.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    // PWA: register the offline shell. Quietly skipped on hosts without SW support.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () { /* offline shell unavailable */ });
+      });
+    }
+  </script>
+</body>
+</html>

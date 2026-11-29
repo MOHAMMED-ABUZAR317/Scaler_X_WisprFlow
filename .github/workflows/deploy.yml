@@ -1,0 +1,57 @@
+# Deploy BolBill to GitHub Pages.
+# The repo root IS the site: no build step, no output directory.
+# Enable it once: Settings -> Pages -> Source: "GitHub Actions".
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sanity check the static shell
+        run: |
+          set -e
+          for f in index.html styles.css manifest.json sw.js js/app.js js/orchestrator.js icons/icon-192.png; do
+            test -f "$f" || { echo "missing: $f"; exit 1; }
+          done
+          node --check js/util.js
+          node --check js/i18n.js
+          node --check js/data.js
+          node --check js/parser.js
+          node --check js/tools.js
+          node --check js/orchestrator.js
+          node --check js/app.js
+          node --check sw.js
+          echo "static shell OK"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
