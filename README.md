@@ -1,1 +1,1 @@
-# wispr_flow-hackathon
+# Scaler X WhisprFlow
