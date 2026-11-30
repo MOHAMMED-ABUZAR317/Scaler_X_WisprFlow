@@ -1,0 +1,12 @@
+.git
+.github
+.playwright-mcp
+.vercel
+.netlify
+node_modules
+dist
+build
+bolbill.zip
+.env
+.env.*
+README.md

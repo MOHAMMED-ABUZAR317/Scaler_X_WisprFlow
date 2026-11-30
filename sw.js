@@ -3,7 +3,7 @@
    Cache-first for the app shell, network-first afterwards so a
    deployed update is picked up on the next visit.
    ============================================================ */
-const CACHE = 'bolbill-v1';
+const CACHE = 'bolbill-v9';
 const SHELL = [
   './',
   './index.html',
@@ -16,14 +16,18 @@ const SHELL = [
   './js/tools.js',
   './js/orchestrator.js',
   './js/app.js',
+  './js/pwa.js',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(SHELL))
+      .then((c) => c.addAll(SHELL.map((path) =>
+        new Request(new URL(path, self.location).href, { cache: 'reload' })
+      )))
       .then(() => self.skipWaiting())
       .catch(() => {})
   );

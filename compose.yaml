@@ -1,0 +1,16 @@
+services:
+  bolbill:
+    build:
+      context: .
+    image: bolbill:local
+    ports:
+      - "${PORT:-8080}:8080"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777

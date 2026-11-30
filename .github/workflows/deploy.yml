@@ -31,7 +31,7 @@ jobs:
       - name: Sanity check the static shell
         run: |
           set -e
-          for f in index.html styles.css manifest.json sw.js js/app.js js/orchestrator.js icons/icon-192.png; do
+          for f in index.html styles.css manifest.json sw.js js/app.js js/pwa.js js/orchestrator.js icons/icon-192.png; do
             test -f "$f" || { echo "missing: $f"; exit 1; }
           done
           node --check js/util.js
@@ -41,6 +41,7 @@ jobs:
           node --check js/tools.js
           node --check js/orchestrator.js
           node --check js/app.js
+          node --check js/pwa.js
           node --check sw.js
           echo "static shell OK"
 

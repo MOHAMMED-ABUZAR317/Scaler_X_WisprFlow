@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">BolBill — Speak, and the bill is done</title>
+  <desc id="description">A voice-first shop manager for Indian small businesses, with a glowing microphone and warm saffron sound waves.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10213a"/>
+      <stop offset="0.58" stop-color="#1b3554"/>
+      <stop offset="1" stop-color="#29435f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ef8a4c" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ef8a4c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd08f"/>
+      <stop offset=".48" stop-color="#f29453"/>
+      <stop offset="1" stop-color="#b84f1d"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#background)"/>
+  <ellipse cx="920" cy="180" rx="330" ry="260" fill="url(#glow)"/>
+  <g fill="#ffc18a" opacity=".8" filter="url(#soft-glow)">
+    <rect x="735" y="146" width="5" height="68" rx="3"/>
+    <rect x="754" y="125" width="5" height="110" rx="3"/>
+    <rect x="773" y="158" width="5" height="46" rx="3"/>
+    <rect x="792" y="112" width="5" height="136" rx="3"/>
+    <rect x="811" y="138" width="5" height="84" rx="3"/>
+    <rect x="1067" y="138" width="5" height="84" rx="3"/>
+    <rect x="1086" y="112" width="5" height="136" rx="3"/>
+    <rect x="1105" y="158" width="5" height="46" rx="3"/>
+    <rect x="1124" y="125" width="5" height="110" rx="3"/>
+    <rect x="1143" y="146" width="5" height="68" rx="3"/>
+  </g>
+  <circle cx="950" cy="180" r="112" fill="#132640" fill-opacity=".72" stroke="#f4b47e" stroke-opacity=".5" stroke-width="2"/>
+  <circle cx="950" cy="180" r="93" fill="none" stroke="#e5edf7" stroke-opacity=".14"/>
+  <circle cx="950" cy="180" r="77" fill="url(#mic)" fill-opacity=".16" stroke="#ffd3aa" stroke-opacity=".38"/>
+  <g fill="none" stroke="#fff8ef" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+    <rect x="936" y="126" width="28" height="73" rx="14"/>
+    <path d="M912 166v12a38 38 0 0 0 76 0v-12M950 217v24m-20 0h40"/>
+  </g>
+  <text x="76" y="151" fill="#fffaf5" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="750" letter-spacing="-2">BolBill</text>
+  <text x="80" y="200" fill="#f3d9c5" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="500">Speak, and the bill is done.</text>
+  <text x="80" y="266" fill="#c6d3e2" font-family="Segoe UI, Arial, sans-serif" font-size="17">Voice-first shop management for India’s neighborhood stores</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="80" y="292" width="126" height="32" rx="16" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".14"/>
+    <text x="101" y="313" fill="#fff5ec">Local-first</text>
+    <rect x="218" y="292" width="142" height="32" rx="16" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".14"/>
+    <text x="239" y="313" fill="#fff5ec">Human-approved</text>
+  </g>
+</svg>

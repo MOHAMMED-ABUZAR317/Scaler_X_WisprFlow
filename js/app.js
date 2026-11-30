@@ -235,12 +235,11 @@ var App = (function () {
   }
 
   function topbarHTML() {
-    var d = db();
     return '' +
       '<div class="brand">' +
-        '<div class="brand-mark">₹</div>' +
+        '<img class="brand-logo" src="./icons/icon-192.png" alt="" aria-hidden="true" width="48" height="48" />' +
         '<div style="min-width:0">' +
-          '<div class="brand-name">' + esc(d.shop.name) + '</div>' +
+          '<div class="brand-name">BolBill</div>' +
           '<div class="brand-tag">' + esc(T('brand.tagline')) + '</div>' +
         '</div>' +
       '</div>' +
@@ -285,11 +284,23 @@ var App = (function () {
       '</div>' +
     '</div>';
 
-    var hero = '<div class="hero">' +
+    var hero = '<div class="hero' + (S.listening ? ' is-listening' : '') + '">' +
       '<h1>' + esc(T('home.greet', { name: d.shop.owner })) + '</h1>' +
       '<p class="muted small" style="margin:.25rem 0 .5rem">' + esc(T('home.sub')) + '</p>' +
       '<div class="micwrap">' +
-        '<button class="mic' + (S.listening ? ' listening' : '') + '" data-act="mic" aria-label="' + esc(S.listening ? T('home.micStop') : T('home.mic')) + '">🎤</button>' +
+        '<div class="voice-stage">' +
+          '<div class="voice-waves" aria-hidden="true">' +
+            '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>' +
+            '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>' +
+          '</div>' +
+          '<span class="voice-orbit" aria-hidden="true"></span>' +
+          '<button class="mic' + (S.listening ? ' listening' : '') + '" data-act="mic" aria-label="' + esc(S.listening ? T('home.micStop') : T('home.mic')) + '">' +
+            '<svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+              '<rect x="9" y="2" width="6" height="13" rx="3"></rect>' +
+              '<path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path>' +
+            '</svg>' +
+          '</button>' +
+        '</div>' +
         '<div class="mic-label">' + esc(S.listening ? T('home.listening') : T('home.mic')) + '</div>' +
       '</div>' +
       '<div class="row" style="justify-content:center;margin-top:.4rem">' +

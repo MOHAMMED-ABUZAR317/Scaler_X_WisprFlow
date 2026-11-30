@@ -29,7 +29,7 @@ const K = {
   'nav.more': ['More', 'और', 'మరిన్ని'],
 
   // ---- home ----
-  'home.greet': ['Namaste, {name}', 'नमस्ते, {name}', 'నమస్తే, {name}'],
+  'home.greet': ['Hi, Technova team!', 'नमस्ते, {name}', 'నమస్తే, {name}'],
   'home.sub': [
     'Say what you need. I will plan it, do the safe parts, and ask before anything sensitive.',
     'जो चाहिए बोलिए। मैं योजना बनाऊँगा, सुरक्षित काम करूँगा, और संवेदनशील काम से पहले पूछूँगा।',
