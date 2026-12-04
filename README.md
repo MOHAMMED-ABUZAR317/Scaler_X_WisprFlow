@@ -10,9 +10,9 @@ The shopkeeper manages the shop. BolBill turns spoken or typed requests into vis
 |---|---|
 | Codebase and Docker Compose | Included; see [Run with Docker](#run-with-docker) |
 | Public source repository | [MOHAMMED-ABUZAR317/Scaler_X_WisprFlow](https://github.com/MOHAMMED-ABUZAR317/Scaler_X_WisprFlow) — confirm the repository is public before submitting |
-| YouTube walkthrough | **Pending:** add the public video URL |
+| YouTube walkthrough | [(https://youtu.be/e-cHnrkic9k?si=zL-U7IqjfCdvLieR)] |
 | Idea deck | **Pending:** add the public deck URL or attach the deck |
-| Public deployed app | Optional; no public deployment URL is configured yet |
+| Public deployed app | [(https://scalerxwisprflow-production.up.railway.app/)] |
 
 > **Before submission:** replace the team and link placeholders below. The app can be run locally now, but this repository does not contain a recorded video or a market-sizing deck.
 
